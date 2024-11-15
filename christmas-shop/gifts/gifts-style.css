@@ -1,0 +1,111 @@
+@font-face {
+    font-family: "Montserrat-Regular";
+    src: url(./../assets/fonts/Montserrat/Montserrat-Regular.ttf)
+      format("truetype");
+    font-weight: 400;
+  }
+
+  @font-face {
+    font-family: "Montserrat-SemiBold";
+    src: url(./../assets/fonts/Montserrat/Montserrat-SemiBold.ttf)
+      format("truetype");
+    font-weight: 600;
+  }
+
+  @font-face {
+    font-family: "Allura";
+    src: url(./../assets/fonts/Allura/Allura-Regular.ttf) format("truetype");
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 0.625rem;
+    scroll-behavior: smooth;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  :root {
+    --primary: #ff4646;
+    --dark: #181c29;
+    --static-white: #fff;
+    --content-background: #ecf3f8;
+    --tag-purple: #4361ff;
+    --tag-pink: #ff43f7;
+    --tag-green: #06a44f;
+    --primary-10: rgba(255, 70, 70, 0.1);
+    --static-white-20: rgba(255, 255, 255, 0.2);
+    --static-white-40: rgba(255, 255, 255, 0.4);
+    --overlay: rgba(24, 28, 41, 0.8);
+  }
+
+  :root {
+    --font-regular: Montserrat-Regular, sans-serif;
+    --font-bold: Montserrat-SemiBold, sans-serif;
+    --font-allura: Allura, cursive;
+  }
+
+  :root {
+    --width-fixed: 1440px;
+    --margin-center: 0 auto;
+  }
+
+  .wrapper {
+    width: var(--width-fixed);
+    margin: var(--margin-center);
+  }
+
+  /* Section logo navigation */
+
+  .container__logo__menu {
+    max-width: 127.6rem;
+    height: 6.4rem;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--static-white);
+  }
+
+  .logo__container {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    border-radius: 1.2rem;
+  }
+
+  .menu__container {
+    width: 37.6rem;
+    height: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu__item {
+    list-style-type: none;
+    padding: 1.2rem 2rem;
+    border-radius: 1.2rem;
+  }
+
+  .title-logo {
+    margin: 0.4rem 0 0.4rem 0.8rem;
+  }
+
+  .text {
+    font-family: var(--font-bold);
+    font-size: 1.2rem;
+    line-height: 130%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dark);
+  }

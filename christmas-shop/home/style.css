@@ -25,10 +25,6 @@
   box-sizing: border-box;
 }
 
-body {
-  width: 100vw;
-}
-
 html {
   font-size: 0.625rem;
   scroll-behavior: smooth;
@@ -59,7 +55,7 @@ a {
 }
 
 :root {
-  --width-fixed: 1440px;
+  --width-fixed: 144rem;
   --margin-center: 0 auto;
 }
 
