@@ -1,12 +1,14 @@
 @font-face {
   font-family: "Montserrat-Regular";
-  src: url(./../assets/fonts/Montserrat/Montserrat-Regular.ttf) format("truetype");
+  src: url(./../assets/fonts/Montserrat/Montserrat-Regular.ttf)
+    format("truetype");
   font-weight: 400;
 }
 
 @font-face {
   font-family: "Montserrat-SemiBold";
-  src: url(./../assets/fonts/Montserrat/Montserrat-SemiBold.ttf) format("truetype");
+  src: url(./../assets/fonts/Montserrat/Montserrat-SemiBold.ttf)
+    format("truetype");
   font-weight: 600;
 }
 
@@ -140,7 +142,7 @@ a {
 }
 
 .container__hero,
-.button-hero,
+.button-link,
 .text-white,
 .title-white {
   color: var(--static-white);
@@ -218,7 +220,7 @@ a {
   border-radius: 2rem;
   width: 63.8rem;
   height: 52.8rem;
-  background: url(./../assets/background-img/santa.png) center ;
+  background: url(./../assets/background-img/santa.png) center;
   background-size: cover;
 }
 
@@ -229,7 +231,6 @@ a {
   margin: var(--margin-center);
   background: url(./../assets/background-img/bg-snow.png) center var(--primary);
   background-size: cover;
-  height: 48.8rem;
   padding: 6rem 0 6rem 8.2rem;
   overflow: hidden;
 }
@@ -243,11 +244,11 @@ a {
 }
 
 .slider__container {
-height: 20rem;
-display: flex;
-align-items: center;
+  height: 20rem;
+  display: flex;
+  align-items: center;
 
-overflow: hidden;
+  overflow: hidden;
 }
 
 .slider-line {
@@ -258,11 +259,11 @@ overflow: hidden;
 }
 
 .slider-text {
-font-family: var(--font-bold);
-font-size: 600;
-font-size: 8rem;
-color: var(--static-white);
-letter-spacing: 0.02rem;
+  font-family: var(--font-bold);
+  font-size: 600;
+  font-size: 8rem;
+  color: var(--static-white);
+  letter-spacing: 0.02rem;
 }
 
 .img-slider {
@@ -286,3 +287,237 @@ letter-spacing: 0.02rem;
   background-size: cover;
 }
 
+/* Button Slider */
+
+button {
+  all: unset;
+}
+
+.button-slider {
+  border-radius: 2rem;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin: 2rem 8.2rem 0 0;
+  column-gap: 2rem;
+}
+
+.btn-box {
+  border-radius: 2rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  text-align: center;
+  stroke-width: 0.1em;
+}
+
+.arrow-left {
+  border: 0.1rem solid var(--static-white-40);
+}
+
+.arrow-right {
+  border: 0.1rem solid var(--static-white);
+}
+
+/* Best Gifts Section */
+
+.wrapper-cards {
+  display: flex;
+  column-gap: 1.2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 2rem;
+  width: 31rem;
+  height: 34.2rem;
+  background: var(--content-background);
+}
+
+.text-card {
+  border-radius: 2rem;
+  padding: 2rem;
+  height: 11.2rem;
+  background: var(--static-white);
+}
+
+.color-text-1 {
+  color: var(--tag-purple);
+}
+
+.color-text-2 {
+  color: var(--tag-green);
+}
+
+.color-text-3 {
+  color: var(--tag-pink);
+}
+
+.title-3 {
+  font-family: var(--font-bold);
+  font-size: 1.6rem;
+  line-height: 152%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dark);
+  padding-top: 0.8rem;
+}
+
+.img-container {
+  width: 31rem;
+  height: 23rem;
+}
+
+.gift-for-work {
+  background: url(./../assets/background-img/gift-for-work.png) center;
+  background-size: cover;
+}
+
+.gift-for-health {
+  background: url(./../assets/background-img/gift-for-health.png) center;
+  background-size: cover;
+}
+
+.gift-for-harmony {
+  background: url(./../assets/background-img/gift-for-harmony.png) center;
+  background-size: cover;
+}
+
+/* Section CTA */
+
+.section-cta {
+  display: flex;
+  justify-content: center;
+  background: url(./../assets/background-img/bg-forest.png) center,
+    url(./../assets/background-img/bg-snow.png) center var(--primary);
+  background-size: cover;
+  padding: 6rem 8.2rem;
+  height: 66.8rem;
+  border-radius: 0 0 2rem 2rem;
+}
+
+.content-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 42.6rem;
+  text-align: center;
+  padding: 6rem 0;
+  margin: 6rem 0;
+  row-gap: 2rem;
+}
+
+.title-cta {
+  color: var(--static-white);
+  line-height: 150%;
+}
+
+.timer {
+  display: flex;
+  border-radius: 2rem;
+  padding: 0.8rem 1.2rem 1.2rem;
+  background: var(--static-white-40);
+  margin-top: 0.8rem;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 7.9rem;
+  height: 5.2rem;
+}
+
+.separator {
+  margin: auto;
+  height: 2rem;
+  border: 0.04rem solid var(--static-white-40);
+}
+
+/* Section Footer */
+
+.footer-container {
+  background: var(--static-white);
+  padding: 6rem  8.2rem;
+}
+
+.contacts-container {
+  display: flex;
+  column-gap: 1.2rem;
+  margin-bottom: 6rem;
+}
+
+.link-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 1.2rem;
+  width: 41.7rem;
+  padding: 2rem;
+  border-radius: 2rem;
+  background: var(--content-background);
+  cursor: pointer;
+  color: var(--dark);
+}
+
+.remove-padding {
+  padding-top: 0;
+}
+
+.santa-claus,
+.christmas-tree,
+.snake  {
+  width: 8rem;
+  height: 8rem;
+ background: url(./../assets/svg/santa-claus/Group.svg);
+}
+
+.christmas-tree {
+ background: url(./../assets/svg/christmas-tree/christmas-tree.svg);
+}
+
+.snake {
+  background: url(./../assets/svg/snake/snake.svg);
+}
+
+
+
+.section-link {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.2rem;
+  align-items: center;
+  background-color: var(--static-white);
+
+}
+
+.social-link-wrapper {
+display: flex;
+column-gap: 1.2rem;
+}
+
+.social-link {
+width: 4rem;
+height: 4rem;
+padding: 0.8rem;
+}
+
+.telegram {
+  background: url(./../assets/svg/social-icons/telegram.svg) no-repeat center;
+}
+
+.facebook {
+  background: url(./../assets/svg/social-icons/facebook.svg) no-repeat center;
+}
+
+.instagram {
+  background: url(./../assets/svg/social-icons/instagram.svg) no-repeat center;
+}
+
+.x-twitter {
+  background: url(./../assets/svg/social-icons/X.svg) no-repeat center;
+}
+
+.link-school {
+  color: var(--dark)
+}
