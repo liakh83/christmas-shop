@@ -10,20 +10,20 @@
   <body>
     <div class="wrapper">
       <header class="container__logo__menu">
-        <div class="logo__container">
+        <a class="logo__container" href="#no-scroll">
           <img
             class="logo-item"
             src="./../assets/logo/snowflake.svg"
             alt="red snowflake"
           />
           <span class="title-logo text">The Gifts</span>
-        </div>
+        </a>
         <nav class="nav">
           <ul class="menu__container">
-            <li class="menu__item text">Gifts</li>
-            <li class="menu__item text">About</li>
-            <li class="menu__item text">Best</li>
-            <li class="menu__item text">Contacts</li>
+            <li class="menu__item "><a class="text"href="#noscroll">Gifts</a></li>
+            <li class="menu__item text"><a class="text"href="#about">About</a></li>
+            <li class="menu__item text"><a class="text"href="#best">Best</a></li>
+            <li class="menu__item text"><a class="text"href="#contacts">Contacts</a></li>
           </ul>
         </nav>
       </header>
@@ -40,7 +40,7 @@
             <p class="caption caption-hero">and Happy New Year</p>
           </div>
         </section>
-        <section class="container__about">
+        <section id="about" class="container__about">
           <div class="content__about">
             <div class="text-content">
               <p class="caption caption-about text-red">About</p>
@@ -181,7 +181,8 @@
           </div>
         </section>
       </main>
-      <footer class="container footer-container">
+      <!-- Block footer -->
+      <footer id="contacts" class="container footer-container">
         <div class="contacts-container">
           <a class="link-container" href="tel:+375291112233">
             <div class="santa-claus"></div>
