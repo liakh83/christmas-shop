@@ -144,7 +144,7 @@ a {
   color: var(--static-white);
 }
 
-.title__hero {
+.title-1 {
   font-family: var(--font-bold);
   font-size: 3.2rem;
   line-height: 150%;
