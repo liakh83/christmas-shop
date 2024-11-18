@@ -79,6 +79,7 @@ a {
   align-items: center;
   padding: 0.8rem 2rem;
   border-radius: 1.2rem;
+  transition: 0.5s ease-in-out;
 }
 
 .menu__container {
@@ -91,8 +92,18 @@ a {
 
 .menu__item {
   list-style-type: none;
+}
+
+.link-padding {
   padding: 1.2rem 2rem;
   border-radius: 1.2rem;
+  transition: all 0.4s ease-in-out;
+}
+
+.menu-hover:hover {
+  color: var(--primary);
+  background-color: var(--primary-10);
+  cursor: pointer;
 }
 
 .title-logo {
@@ -156,6 +167,15 @@ a {
   border-radius: 2rem;
   padding: 2rem 3.2rem;
   background-color: var(--dark);
+}
+
+.button-link {
+  transition: all 0.5s ease-in-out;
+}
+
+.button-link:hover {
+  color: var(--dark);
+  background-color: var(--static-white);
 }
 
 /* Section about */
@@ -311,7 +331,22 @@ button {
 }
 
 .arrow-right {
+  cursor: pointer;
   border: 0.1rem solid var(--static-white);
+  transition: background-color 0.5s ease-in-out;
+}
+
+.arrow-right svg path {
+  transition: stroke 0.5s ease-in-out;
+}
+
+.arrow-right:hover svg path {
+  stroke: var(--primary);
+  background-color: var(--static-white);
+}
+
+.arrow-right:hover {
+  background-color: var(--static-white);
 }
 
 /* Best Gifts Section */
@@ -362,6 +397,22 @@ button {
 .img-container {
   width: 31rem;
   height: 23rem;
+}
+
+.card .title-3,
+.img-container,
+.text-card {
+  transition: color 0.3s ease-in-out;
+}
+
+.card:hover .title-3 {
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.card:hover .img-container,
+.text-card {
+  cursor: pointer;
 }
 
 .gift-for-work {
@@ -434,7 +485,7 @@ button {
 
 .footer-container {
   background: var(--static-white);
-  padding: 6rem  8.2rem;
+  padding: 6rem 8.2rem;
 }
 
 .contacts-container {
@@ -452,8 +503,20 @@ button {
   padding: 2rem;
   border-radius: 2rem;
   background: var(--content-background);
-  cursor: pointer;
   color: var(--dark);
+}
+
+.link-container .title-2,
+.title-3 {
+  transition: color 0.3s ease-in-out;
+}
+
+.link-container:hover .title-2 {
+  color: var(--primary);
+}
+
+.link-container:hover .title-3 {
+  color: var(--primary);
 }
 
 .remove-padding {
@@ -462,21 +525,21 @@ button {
 
 .santa-claus,
 .christmas-tree,
-.snake  {
+.snake {
   width: 8rem;
   height: 8rem;
- background: url(./../assets/svg/santa-claus/Group.svg);
+  background: url(./../assets/svg/santa-claus/Group.svg);
 }
 
 .christmas-tree {
- background: url(./../assets/svg/christmas-tree/christmas-tree.svg);
+  background: url(./../assets/svg/christmas-tree/christmas-tree.svg);
 }
 
 .snake {
   background: url(./../assets/svg/snake/snake.svg);
 }
 
-
+/* Social links */
 
 .section-link {
   display: flex;
@@ -484,36 +547,34 @@ button {
   row-gap: 1.2rem;
   align-items: center;
   background-color: var(--static-white);
-
 }
 
 .social-link-wrapper {
-display: flex;
-column-gap: 1.2rem;
+  display: flex;
+  column-gap: 1.2rem;
 }
 
 .social-link {
-width: 4rem;
-height: 4rem;
-padding: 0.8rem;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.8rem;
 }
 
-.telegram {
-  background: url(./../assets/svg/social-icons/telegram.svg) no-repeat center;
+.social-link svg path {
+  transition: stroke 0.3s ease-in-out;
 }
 
-.facebook {
-  background: url(./../assets/svg/social-icons/facebook.svg) no-repeat center;
-}
-
-.instagram {
-  background: url(./../assets/svg/social-icons/instagram.svg) no-repeat center;
-}
-
-.x-twitter {
-  background: url(./../assets/svg/social-icons/X.svg) no-repeat center;
+.social-link:hover svg path {
+  stroke: var(--primary);
 }
 
 .link-school {
-  color: var(--dark)
+  transition: color 0.3s ease-in-out;
+  color: var(--dark);
 }
+
+.link-school:hover {
+  color: var(--primary);
+}
+
+

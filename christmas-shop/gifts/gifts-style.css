@@ -139,16 +139,24 @@ li {
 
 .menu__item {
   list-style-type: none;
+}
+
+.link-active {
+  color: var(--primary);
+  background-color: var(--primary-10);
+  cursor: default;
+}
+
+.link-padding {
   padding: 1.2rem 2rem;
   border-radius: 1.2rem;
+  transition: all 0.4s ease-in-out;
 }
 
-.text-active {
+.menu-hover:hover {
   color: var(--primary);
-}
-
-.active-item {
   background-color: var(--primary-10);
+  cursor: pointer;
 }
 
 .title-logo {
@@ -191,7 +199,7 @@ li {
   border-radius: 0 0 2rem 2rem;
   background-color: var(--primary);
 }
-
+/* Tabs in Gifts page */
 .nav-gifts {
   padding: 2.3rem 0 2.1rem;
 }
@@ -209,7 +217,17 @@ li {
 }
 
 .nav-active {
+  cursor: default;
   background-color: var(--static-white-20);
+}
+
+.tabs {
+  transition: background-color 0.4s ease-in-out;
+}
+
+.tabs:hover {
+  background-color: var(--static-white-20);
+  cursor: pointer;
 }
 
 /* Cards gifts*/
@@ -238,6 +256,7 @@ li {
   background: var(--static-white);
 }
 
+
 .color-text-1 {
   color: var(--tag-purple);
 }
@@ -263,6 +282,22 @@ li {
 .img-container {
   width: 31rem;
   height: 23rem;
+}
+
+.card .title-3,
+.img-container,
+.text-card {
+  transition: color 0.3s ease-in-out;
+}
+
+.card:hover .title-3 {
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.card:hover .img-container,
+.text-card {
+  cursor: pointer;
 }
 
 .gift-for-work {
@@ -306,6 +341,19 @@ li {
   color: var(--dark);
 }
 
+.link-container .title-2,
+.title-3 {
+  transition: color 0.3s ease-in-out;
+}
+
+.link-container:hover .title-2 {
+  color: var(--primary);
+}
+
+.link-container:hover .title-3 {
+  color: var(--primary);
+}
+
 .remove-padding {
   padding-top: 0;
 }
@@ -326,6 +374,8 @@ li {
   background: url(./../assets/svg/snake/snake.svg);
 }
 
+/* Social links */
+
 .section-link {
   display: flex;
   flex-direction: column;
@@ -345,22 +395,19 @@ li {
   padding: 0.8rem;
 }
 
-.telegram {
-  background: url(./../assets/svg/social-icons/telegram.svg) no-repeat center;
+.social-link svg path {
+  transition: stroke 0.3s ease-in-out;
 }
 
-.facebook {
-  background: url(./../assets/svg/social-icons/facebook.svg) no-repeat center;
-}
-
-.instagram {
-  background: url(./../assets/svg/social-icons/instagram.svg) no-repeat center;
-}
-
-.x-twitter {
-  background: url(./../assets/svg/social-icons/X.svg) no-repeat center;
+.social-link:hover svg path {
+  stroke: var(--primary);
 }
 
 .link-school {
+  transition: color 0.3s ease-in-out;
   color: var(--dark);
+}
+
+.link-school:hover {
+  color: var(--primary);
 }
