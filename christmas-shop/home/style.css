@@ -60,13 +60,13 @@ a {
 }
 
 .wrapper {
-  width: var(--width-fixed);
+  max-width: var(--width-fixed);
   margin: var(--margin-center);
 }
 
-.container__logo__menu {
+.container__logo-menu {
   max-width: 127.6rem;
-  height: 6.4rem;
+  padding: 1.2rem 0;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -106,6 +106,13 @@ a {
   cursor: pointer;
 }
 
+@media (hover: none) {
+  .menu-hover:hover {
+    color: initial;
+    background-color: initial;
+  }
+}
+
 .title-logo {
   margin: 0.4rem 0 0.4rem 0.8rem;
 }
@@ -123,7 +130,7 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: var(--width-fixed);
+  max-width: var(--width-fixed);
   margin: var(--margin-center);
   background: url(./../assets/background-img/bg-snow.png) center,
     url(./../assets/background-img/bg-ball.png) #ff4646 center;
@@ -133,7 +140,7 @@ a {
 }
 
 .content__hero {
-  width: 42.6rem;
+  max-width: 42.6rem;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -178,11 +185,20 @@ a {
   background-color: var(--static-white);
 }
 
+@media (hover: none) {
+  .button-link:hover {
+    color: initial;
+    background-color: initial;
+    pointer-events: auto;
+  }
+}
+
 /* Section about */
 
 .container__about {
   display: flex;
-  width: var(--width-fixed);
+  justify-content: space-between;
+  max-width: var(--width-fixed);
   margin: var(--margin-center);
   padding: 6rem 8.2rem;
   background: url(./../assets/background-img/bg-snow.png) center #ff4646;
@@ -191,12 +207,12 @@ a {
 
 .content__about {
   display: flex;
+  column-gap: 15.2rem;
   justify-content: space-between;
   border-radius: 2rem;
-  width: 127.6rem;
-  height: 52.8rem;
   background-color: var(--static-white);
   padding: 0 0 0 6rem;
+  overflow: hidden;
 }
 
 .text-content {
@@ -235,7 +251,7 @@ a {
 .container-img {
   border-radius: 2rem;
   width: 63.8rem;
-  height: 52.8rem;
+
   background: url(./../assets/background-img/santa.png) center;
   background-size: cover;
 }
@@ -243,12 +259,16 @@ a {
 /* Slider Section */
 
 .container {
-  width: var(--width-fixed);
+  max-width: var(--width-fixed);
   margin: var(--margin-center);
   background: url(./../assets/background-img/bg-snow.png) center var(--primary);
   background-size: cover;
-  padding: 6rem 0 6rem 8.2rem;
+  padding: 6rem 8.2rem;
   overflow: hidden;
+}
+
+.section-slider {
+  padding: 6rem 0 6rem 8.2rem;
 }
 
 .title-section {
@@ -256,14 +276,17 @@ a {
   flex-direction: column;
   row-gap: 1.2rem;
   align-items: center;
-  padding: 0 8.2rem 2rem 0;
+  margin-bottom: 2rem;
+}
+
+.title-slider-padding {
+  padding-right: 8.2rem;
 }
 
 .slider__container {
   height: 20rem;
   display: flex;
   align-items: center;
-
   overflow: hidden;
 }
 
@@ -349,11 +372,28 @@ button {
   background-color: var(--static-white);
 }
 
+@media (hover: none) {
+  .arrow-right:hover svg path {
+    stroke: var(--static-white);
+  }
+
+  .arrow-right:hover {
+    background-color: initial;
+  }
+}
+
 /* Best Gifts Section */
+
+.section-best {
+  padding-right: 8.2rem;
+}
 
 .wrapper-cards {
   display: flex;
-  column-gap: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
 }
 
 .card {
@@ -490,7 +530,9 @@ button {
 
 .contacts-container {
   display: flex;
-  column-gap: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
   margin-bottom: 6rem;
 }
 
@@ -576,5 +618,3 @@ button {
 .link-school:hover {
   color: var(--primary);
 }
-
-
