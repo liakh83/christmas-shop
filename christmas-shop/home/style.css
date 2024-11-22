@@ -97,11 +97,27 @@ a {
 }
 
 .burger-menu {
-  width: 2rem;
-  height: 2rem;
+  display: inline-block;
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  padding: 15px 10px;
+  margin-right: 8px;
+  cursor: pointer;
+
+}
+
+.burger-menu::after {
+  content: "";
+  position: absolute;
+  width: 1.8rem;
+  border: 0.05rem solid var(--dark);
+  bottom: 15px;
 }
 
 .burger-item {
+  position: absolute;
+  width: 2rem;
   border: 0.05rem solid var(--dark);
 }
 
@@ -109,11 +125,13 @@ a {
   .menu__container {
     display: none;
   }
-
-
 }
 
-
+@media screen and (width > 769px) {
+  .burger-menu {
+    display: none;
+  }
+}
 
 .menu__item {
   list-style-type: none;
@@ -125,16 +143,11 @@ a {
   transition: all 0.4s ease-in-out;
 }
 
-.menu-hover:hover {
-  color: var(--primary);
-  background-color: var(--primary-10);
-  cursor: pointer;
-}
-
-@media (hover: none) {
+@media (hover: hover) {
   .menu-hover:hover {
-    color: initial;
-    background-color: initial;
+    color: var(--primary);
+    background-color: var(--primary-10);
+    cursor: pointer;
   }
 }
 
@@ -165,7 +178,7 @@ a {
 }
 
 .content__hero {
-  max-width: 42.6rem;
+  width: 42.6rem;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -191,8 +204,9 @@ a {
   font-family: var(--font-bold);
   font-size: 3.2rem;
   line-height: 150%;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.175em;
   text-align: center;
+  text-transform: uppercase;
 }
 
 .button {
@@ -205,16 +219,10 @@ a {
   transition: all 0.5s ease-in-out;
 }
 
-.button-link:hover {
-  color: var(--dark);
-  background-color: var(--static-white);
-}
-
-@media (hover: none) {
+@media (hover: hover) {
   .button-link:hover {
-    color: initial;
-    background-color: initial;
-    pointer-events: auto;
+    color: var(--dark);
+    background-color: var(--static-white);
   }
 }
 
@@ -251,7 +259,7 @@ a {
   padding: 6rem 0;
 }
 
-@media  screen and (max-width: 1440px) {
+@media  screen and (max-width: 1435px) {
   .content__about {
     column-gap: clamp(6rem, 2vw, 15.2rem);
   }
@@ -266,6 +274,20 @@ a {
   }
   .text-content {
     margin: 4.6rem 0;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .content__about {
+    column-gap: clamp(2rem, 7vw, 6rem);
+  }
+
+  .content__about {
+    padding: 0 0 0 clamp(2rem, 7vw, 6rem);
+  }
+
+  .text-content {
+    margin: clamp(0.1rem, 3vw, 4.6rem) 0;
   }
 }
 
@@ -299,6 +321,33 @@ a {
   background-size: cover;
 }
 
+@media screen and (max-width: 550px) {
+  .content__about {
+    flex-wrap: wrap;
+  }
+  .container-img {
+    height: 528px;
+  }
+
+  .content__about {
+    column-gap: 0;
+  }
+
+  .content__about {
+    padding: 0;
+  }
+
+  .text-content {
+    margin: clamp(0.1rem, 3vw, 4.6rem) 20px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .text-content {
+    margin: 0 20px;
+  }
+}
+
 /* Slider Section */
 
 .slider-wrapper {
@@ -326,7 +375,7 @@ a {
   padding-right: 8.2rem;
 }
 
-@media screen and (max-width: 1440px) {
+@media screen and (max-width: 1435px) {
   .section-slider {
     padding: 6rem 0 6rem clamp(0.8rem, 2vw, 8.2rem);
   }
@@ -402,7 +451,7 @@ button {
   column-gap: 2rem;
 }
 
-@media screen and (max-width: 1440px) {
+@media screen and (max-width: 1435px) {
   .button-slider {
     margin: 2rem clamp(0.8rem, 2vw, 8.2rem) 0 0;
   }
@@ -436,22 +485,14 @@ button {
   transition: stroke 0.5s ease-in-out;
 }
 
-.arrow-right:hover svg path {
-  stroke: var(--primary);
-  background-color: var(--static-white);
-}
-
-.arrow-right:hover {
-  background-color: var(--static-white);
-}
-
-@media (hover: none) {
+@media (hover: hover) {
   .arrow-right:hover svg path {
-    stroke: var(--static-white);
+    stroke: var(--primary);
+    background-color: var(--static-white);
   }
 
   .arrow-right:hover {
-    background-color: initial;
+    background-color: var(--static-white);
   }
 }
 
@@ -463,14 +504,13 @@ button {
   background: url(./../assets/background-img/bg-snow.png) center var(--primary);
   background-size: cover;
   padding: 6rem 0.8rem;
-  overflow: hidden;
 }
 
-@media screen and (max-width: 1440) {
+/* @media screen and (max-width: 1440) {
   .container {
     padding: 6rem 0.8rem;
   }
-}
+} */
 
 .wrapper-cards {
   display: flex;
@@ -530,14 +570,16 @@ button {
   transition: color 0.3s ease-in-out;
 }
 
-.card:hover .title-3 {
-  cursor: pointer;
-  color: var(--primary);
-}
+@media (hover: hover) {
+  .card:hover .title-3 {
+    cursor: pointer;
+    color: var(--primary);
+  }
 
 .card:hover .img-container,
-.text-card {
-  cursor: pointer;
+  .text-card {
+    cursor: pointer;
+  }
 }
 
 .gift-for-work {
@@ -563,8 +605,8 @@ button {
   background: url(./../assets/background-img/bg-forest.png) center,
     url(./../assets/background-img/bg-snow.png) center var(--primary);
   background-size: cover;
-  padding: 6rem 8.2rem;
-  height: 66.8rem;
+  margin: var(--margin-center);
+  padding: 6rem 0.8rem;
   border-radius: 0 0 2rem 2rem;
 }
 
@@ -610,7 +652,6 @@ button {
 
 .contacts-container {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 1.2rem;
   margin: 0 auto;
@@ -626,14 +667,17 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 1.2rem;
-  width: 41.7rem;
+  width: calc(1276px / 3 - 8px);
   padding: 2rem;
   border-radius: 2rem;
   background: var(--content-background);
   color: var(--dark);
 }
 
-@media  screen and (max-width: 891px) {
+@media  screen and (max-width: 1060px) {
+  .contacts-container {
+    flex-wrap: wrap;
+  }
   .link-container {
     flex-grow: 1;
   }
@@ -644,12 +688,14 @@ button {
   transition: color 0.3s ease-in-out;
 }
 
-.link-container:hover .title-2 {
-  color: var(--primary);
-}
+@media (hover: hover) {
+  .link-container:hover .title-2 {
+    color: var(--primary);
+  }
 
-.link-container:hover .title-3 {
-  color: var(--primary);
+  .link-container:hover .title-3 {
+    color: var(--primary);
+  }
 }
 
 .remove-padding {
@@ -698,15 +744,20 @@ button {
   transition: stroke 0.3s ease-in-out;
 }
 
-.social-link:hover svg path {
-  stroke: var(--primary);
-}
-
 .link-school {
   transition: color 0.3s ease-in-out;
   color: var(--dark);
 }
 
-.link-school:hover {
-  color: var(--primary);
+@media (hover: hover) {
+  .social-link:hover svg path {
+    stroke: var(--primary);
+  }
+
+  .link-school:hover {
+    color: var(--primary);
+  }
 }
+
+
+
