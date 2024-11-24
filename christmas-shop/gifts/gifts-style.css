@@ -64,7 +64,7 @@ li {
 }
 
 .wrapper {
-  width: var(--width-fixed);
+  max-width: var(--width-fixed);
   margin: var(--margin-center);
 }
 
@@ -129,12 +129,54 @@ li {
   border-radius: 1.2rem;
 }
 
+@media screen and (max-width: 1250px) {
+  .logo__container {
+    margin-left: 0.8rem;
+  }
+}
+
 .menu__container {
   width: 37.6rem;
   height: 4rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.burger-menu {
+  display: inline-block;
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  padding: 15px 10px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.burger-menu::after {
+  content: "";
+  position: absolute;
+  width: 1.8rem;
+  border: 0.05rem solid var(--dark);
+  bottom: 15px;
+}
+
+.burger-item {
+  position: absolute;
+  width: 2rem;
+  border: 0.05rem solid var(--dark);
+}
+
+@media screen and (width < 769px) {
+  .menu__container {
+    display: none;
+  }
+}
+
+@media screen and (width > 769px) {
+  .burger-menu {
+    display: none;
+  }
 }
 
 .menu__item {
@@ -166,18 +208,19 @@ li {
 /* Section gifts */
 
 .container {
-  width: var(--width-fixed);
+  max-width: var(--width-fixed);
   margin: var(--margin-center);
   border-radius: 2rem 2rem 0 0;
+  padding: 0 8px;
 }
 
 .bg-garland {
   display: flex;
   justify-content: center;
-  height: 20rem;
-  background: url(./../assets/background-img/bg-garland.png) center
+  background: url(./../assets/background-img/bg-garland.png) center no-repeat
     var(--primary);
-  background-size: cover;
+  background-position: top;
+  background-size: contain;
 }
 
 .title-1 {
@@ -191,7 +234,7 @@ li {
 .title-container {
   width: 42.6rem;
   color: var(--static-white);
-  padding: 6rem 0 0 0;
+  margin-top: 6rem;
   text-align: center;
 }
 
@@ -199,9 +242,11 @@ li {
   border-radius: 0 0 2rem 2rem;
   background-color: var(--primary);
 }
+
 /* Tabs in Gifts page */
+
 .nav-gifts {
-  padding: 2.3rem 0 2.1rem;
+  padding: 2rem 0 2rem;
 }
 
 .list-items {
@@ -225,18 +270,33 @@ li {
   transition: background-color 0.4s ease-in-out;
 }
 
-.tabs:hover {
-  background-color: var(--static-white-20);
-  cursor: pointer;
+@media (hover: hover) {
+  .tabs:hover {
+    background-color: var(--static-white-20);
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .list-items {
+    column-gap: 0;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .nav-item {
+    padding: 1.2rem 0.8rem;
+  }
 }
 
 /* Cards gifts*/
 
 .wrapper-cards {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 1.2rem;
-  padding: 0 8.2rem 6rem;
+  padding-bottom: 6rem;
   border-radius: 2rem;
 }
 
@@ -255,7 +315,6 @@ li {
   height: 11.2rem;
   background: var(--static-white);
 }
-
 
 .color-text-1 {
   color: var(--tag-purple);
@@ -319,12 +378,13 @@ li {
 
 .footer-container {
   background: var(--static-white);
-  padding: 6rem 8.2rem;
+  padding: 6rem 0.8rem;
 }
 
 .contacts-container {
   display: flex;
-  column-gap: 1.2rem;
+  justify-content: center;
+  gap: 1.2rem;
   margin-bottom: 6rem;
 }
 
@@ -339,6 +399,15 @@ li {
   background: var(--content-background);
   cursor: pointer;
   color: var(--dark);
+}
+
+@media screen and (max-width: 1060px) {
+  .contacts-container {
+    flex-wrap: wrap;
+  }
+  .link-container {
+    flex-grow: 1;
+  }
 }
 
 .link-container .title-2,
