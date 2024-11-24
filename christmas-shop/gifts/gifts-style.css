@@ -277,15 +277,21 @@ li {
   }
 }
 
-@media screen and (max-width: 680px) {
+@media screen and (max-width: 760px) {
   .list-items {
-    column-gap: 0;
+    column-gap: clamp(1px, 1vw, 8px);
+  }
+  .nav-item {
+    padding: 1.2rem clamp(8px, 2vw, 20px);
   }
 }
 
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 385px) {
   .nav-item {
     padding: 1.2rem 0.8rem;
+  }
+  .list-items {
+    column-gap: 0;
   }
 }
 
@@ -349,14 +355,16 @@ li {
   transition: color 0.3s ease-in-out;
 }
 
-.card:hover .title-3 {
-  cursor: pointer;
-  color: var(--primary);
-}
+@media (hover: hover) {
+  .card:hover .title-3 {
+    cursor: pointer;
+    color: var(--primary);
+  }
 
-.card:hover .img-container,
-.text-card {
-  cursor: pointer;
+  .card:hover .img-container,
+  .text-card {
+    cursor: pointer;
+  }
 }
 
 .gift-for-work {
@@ -415,12 +423,14 @@ li {
   transition: color 0.3s ease-in-out;
 }
 
-.link-container:hover .title-2 {
-  color: var(--primary);
-}
+@media (hover: hover) {
+  .link-container:hover .title-2 {
+    color: var(--primary);
+  }
 
-.link-container:hover .title-3 {
-  color: var(--primary);
+  .link-container:hover .title-3 {
+    color: var(--primary);
+  }
 }
 
 .remove-padding {
@@ -468,15 +478,16 @@ li {
   transition: stroke 0.3s ease-in-out;
 }
 
-.social-link:hover svg path {
-  stroke: var(--primary);
-}
-
 .link-school {
   transition: color 0.3s ease-in-out;
   color: var(--dark);
 }
 
-.link-school:hover {
-  color: var(--primary);
+@media (hover: hover) {
+  .link-school:hover {
+    color: var(--primary);
+  }
+  .social-link:hover svg path {
+    stroke: var(--primary);
+  }
 }
