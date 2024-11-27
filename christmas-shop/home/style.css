@@ -25,6 +25,10 @@
   box-sizing: border-box;
 }
 
+body.scroll {
+  overflow: hidden;
+}
+
 html {
   font-size: 0.625rem;
   scroll-behavior: smooth;
@@ -72,6 +76,7 @@ a {
   justify-content: space-between;
   align-items: center;
   background-color: var(--static-white);
+  z-index: 10;
 }
 
 .logo__container {
@@ -104,6 +109,7 @@ a {
   padding: 15px 10px;
   margin-right: 8px;
   cursor: pointer;
+  z-index: 20;
 }
 
 .burger-menu::after {
@@ -112,17 +118,46 @@ a {
   width: 1.8rem;
   border: 0.05rem solid var(--dark);
   bottom: 15px;
+  transition: transform 0.5s ease-in-out;
 }
 
-.burger-item {
+.burger-line {
   position: absolute;
   width: 2rem;
   border: 0.05rem solid var(--dark);
+  transition: transform 0.5s ease-in-out;
+}
+
+.burger-menu.cross .burger-line {
+  transform: rotate(45deg) translateY(5.5px);
+}
+
+.burger-menu.cross::after {
+  transform: rotate(-45deg) translateY(-5.5px);
 }
 
 @media screen and (width < 769px) {
   .menu__container {
-    display: none;
+    display: inline-block;
+    text-align: center;
+    position: fixed;
+    background-color: var(--static-white);
+    width: 100%;
+    height: 100vh;
+    top: 64px;
+    right: -100%;
+    z-index: 5;
+    padding-top: calc(50vh - 136px);
+    transition: right 0.8s ease-in-out;
+  }
+
+  .menu__container.visible {
+    right: 0;
+  }
+
+  .menu__item {
+    padding: 1.2rem 0;
+    margin: 8px 0;
   }
 }
 
@@ -259,7 +294,7 @@ a {
   padding: 6rem 0;
 }
 
-@media  screen and (max-width: 1280px) {
+@media screen and (max-width: 1280px) {
   .content__about {
     column-gap: clamp(6rem, 10vw, 15.2rem);
   }
@@ -356,7 +391,6 @@ a {
   background: url(./../assets/background-img/bg-snow.png) center var(--primary);
   background-size: cover;
   padding: 6rem 8.2rem;
-  overflow: hidden;
 }
 
 .section-slider {
@@ -454,6 +488,11 @@ a {
   background-size: cover;
 }
 
+.slide-4 {
+  background: url(./../assets/background-img/fairytale-house.png) center;
+  background-size: cover;
+}
+
 /* Button Slider */
 
 button {
@@ -480,7 +519,6 @@ button {
     margin: 2rem clamp(4rem, 5vw, 6rem) 0 0;
   }
 }
-
 
 @media screen and (max-width: 769px) {
   .button-slider {
@@ -601,7 +639,7 @@ button {
     color: var(--primary);
   }
 
-.card:hover .img-container,
+  .card:hover .img-container,
   .text-card {
     cursor: pointer;
   }
@@ -699,7 +737,7 @@ button {
   color: var(--dark);
 }
 
-@media  screen and (max-width: 1060px) {
+@media screen and (max-width: 1060px) {
   .contacts-container {
     flex-wrap: wrap;
   }
@@ -783,6 +821,3 @@ button {
     color: var(--primary);
   }
 }
-
-
-
