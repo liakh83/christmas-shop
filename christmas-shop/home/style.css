@@ -569,6 +569,7 @@ button {
 
 .active-arrow-left svg path {
   stroke: var(--static-white);
+  stroke-opacity: 1;
 }
 
 @media (hover: hover) {

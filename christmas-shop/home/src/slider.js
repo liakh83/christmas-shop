@@ -23,9 +23,11 @@ function moveSlider() {
   const { currentOffset, hiddenArea } = calcCurrentOffset();
 
   function rightClick() {
+
     btnLeft.classList.add("active", "active-arrow-left");
+
     offset = offset + currentOffset;
-    if (offset > hiddenArea) {
+    if (offset >= hiddenArea) {
       offset = hiddenArea;
       btnRight.removeEventListener("click", () => {})
       btnRight.classList.add("no-active", "no-active-arrow-right");
@@ -39,7 +41,7 @@ function moveSlider() {
     if (offset < 0) {
       offset = 0;
       btnLeft.removeEventListener("click", () => {});
-
+      btnLeft.classList.remove("active", "active-arrow-left");
     }
     updatePositionSlider();
   }
