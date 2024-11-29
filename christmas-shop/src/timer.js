@@ -3,7 +3,7 @@ const hours = document.querySelector(".hours");
 const minutes = document.querySelector(".minutes");
 const seconds = document.querySelector(".seconds");
 
-let currentYear = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 
 function countdownTimer() {
   const currentDateUtc = new Date().getTime();

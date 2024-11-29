@@ -649,6 +649,7 @@ button {
 .img-container {
   width: 31rem;
   height: 23rem;
+  object-fit: cover;
 }
 
 .card .title-3,
