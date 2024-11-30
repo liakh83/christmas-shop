@@ -5,10 +5,6 @@ fetch(url)
     return response.json();
   })
   .then((data) => {
-    const indexArr = data.map((__, index) => index);
-    console.log(indexArr);
-    const sortIndex = indexArr.sort(() => Math.random() - 0.5);
-    console.log(sortIndex);
 
     function createCard(i) {
 
@@ -58,7 +54,7 @@ fetch(url)
     function randomCards() {
       for (let card = 0; card < 4; card++) {
         let i = Math.floor(Math.random() * 36);
-        const card = createCard(i);
+        createCard(i);
       }
     }
     randomCards();

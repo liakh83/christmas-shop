@@ -491,3 +491,24 @@ li {
     stroke: var(--primary);
   }
 }
+
+@media screen and (max-width: 768px) {
+  .button-up {
+    display: flex;
+    position: fixed;
+    right: 8px;
+    bottom: -50%;
+    border: 1px solid var(--primary);
+    border-radius: 100px;
+    height: 56px;
+    width: 56px;
+    background: url(./../assets/arrows/arrow-up.svg) center no-repeat;
+    background-color: var(--static-white);
+    z-index: 200;
+    transition: bottom 0.3s ease;
+  }
+}
+
+.show-button-up {
+  bottom: 8px;
+}
