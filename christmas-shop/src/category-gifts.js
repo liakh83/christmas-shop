@@ -133,29 +133,24 @@ fetch(url)
           containerSnowFlake.append(snowflakeOpacity);
         }
 
-        const snowflakeOpacityElement = containerSnowFlake.querySelectorAll(".snowflake-opacity")
+        const snowflakeOpacityElement =
+          containerSnowFlake.querySelectorAll(".snowflake-opacity");
 
         for (let j = 0; j < count; j += 1) {
           const snowflake = document.createElement("span");
           snowflake.classList.add("snowflake");
           snowflakeOpacityElement[j].append(snowflake);
         }
-
-
-        // const targetOpacity = containerSnowFlake.child[j];
-        // targetOpacity.append(snowflake);
-
-
       }
 
       card.addEventListener("click", () => {
         modalBackground.classList.remove("no-active");
-        document.body.classList.add("no-scroll");
+        document.body.classList.add("scroll");
       });
 
       modalBackground.addEventListener("click", () => {
         modalBackground.classList.add("no-active");
-        document.body.classList.remove("no-scroll");
+        document.body.classList.remove("scroll");
       });
 
       modalContainer.addEventListener("click", (event) => {
@@ -164,7 +159,7 @@ fetch(url)
 
       btnClose.addEventListener("click", () => {
         modalBackground.classList.add("no-active");
-        document.body.classList.remove("no-scroll");
+        document.body.classList.remove("scroll");
       });
 
       return card;
@@ -176,8 +171,77 @@ fetch(url)
       }
     }
     showCards();
-  });
 
-wrapperCards.addEventListener("click", (event) => {
-  const card = event.target.closest(".card");
-});
+    const all = document.getElementById("all");
+    const work = document.getElementById("work");
+    const health = document.getElementById("health");
+    const harmony = document.getElementById("harmony");
+
+    all.addEventListener("click", (event) => {
+      harmony.classList.remove("nav-active");
+      harmony.classList.add("tabs");
+      work.classList.remove("nav-active");
+      work.classList.add("tabs");
+      all.classList.add("nav-active");
+      all.classList.remove("tabs");
+      health.classList.remove("nav-active");
+      health.classList.add("tabs");
+      wrapperCards.innerHTML = "";
+      showCards();
+    });
+
+    work.addEventListener("click", (event) => {
+      harmony.classList.remove("nav-active");
+      harmony.classList.add("tabs");
+      work.classList.add("nav-active");
+      work.classList.remove("tabs");
+      all.classList.remove("nav-active");
+      all.classList.add("tabs");
+      health.classList.remove("nav-active");
+      health.classList.add("tabs");
+      wrapperCards.innerHTML = "";
+      function showCards() {
+        for (let card = 0; card < 12; card++) {
+          createCard(card);
+        }
+      }
+      showCards();
+    });
+
+    health.addEventListener("click", (event) => {
+      harmony.classList.remove("nav-active");
+      harmony.classList.add("tabs");
+      health.classList.add("nav-active");
+      health.classList.remove("tabs");
+      work.classList.remove("nav-active");
+      work.classList.add("tabs");
+      all.classList.remove("nav-active");
+      all.classList.add("tabs");
+      wrapperCards.innerHTML = "";
+      function showCards() {
+        for (let card = 12; card < 24; card++) {
+          createCard(card);
+        }
+      }
+      showCards();
+    });
+
+    harmony.addEventListener("click", (event) => {
+      harmony.classList.add("nav-active");
+      harmony.classList.remove("tabs");
+      health.classList.remove("nav-active");
+      health.classList.add("tabs");
+      work.classList.remove("nav-active");
+      work.classList.add("tabs");
+      all.classList.remove("nav-active");
+      all.classList.add("tabs");
+      wrapperCards.innerHTML = "";
+      function showCards() {
+        for (let card = 24; card < 36; card++) {
+          createCard(card);
+        }
+      }
+      showCards();
+    });
+
+  });

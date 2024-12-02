@@ -25,7 +25,7 @@
   box-sizing: border-box;
 }
 
-.no-scroll {
+.scroll {
   overflow: hidden;
 }
 
@@ -163,17 +163,46 @@ li {
   width: 1.8rem;
   border: 0.05rem solid var(--dark);
   bottom: 15px;
+  transition: transform 0.5s ease-in-out;
 }
 
-.burger-item {
+.burger-line {
   position: absolute;
   width: 2rem;
   border: 0.05rem solid var(--dark);
+  transition: transform 0.5s ease-in-out;
+}
+
+.burger-menu.cross .burger-line {
+  transform: rotate(45deg) translateY(5.5px);
+}
+
+.burger-menu.cross::after {
+  transform: rotate(-45deg) translateY(-5.5px);
 }
 
 @media screen and (width < 769px) {
   .menu__container {
-    display: none;
+    display: inline-block;
+    text-align: center;
+    position: fixed;
+    background-color: var(--static-white);
+    width: 100%;
+    height: 100vh;
+    top: 64px;
+    right: -100%;
+    z-index: 5;
+    padding-top: calc(50vh - 136px);
+    transition: right 0.8s ease-in-out;
+  }
+
+  .menu__container.visible {
+    right: 0;
+  }
+
+  .menu__item {
+    padding: 1.2rem 0;
+    margin: 8px 0;
   }
 }
 
@@ -545,7 +574,6 @@ li {
   flex-direction: column;
   border-radius: 2rem;
   width: 40rem;
-  height: 51.4rem;
   position: relative;
   background: var(--content-background);
 }
@@ -556,7 +584,7 @@ li {
 }
 
 .description {
-  height: 28.4rem;
+  height: auto;
 }
 
 .margin-paragraph-modal {
@@ -623,6 +651,25 @@ button {
   width: 4rem;
   height: 4rem;
   background: url(./../assets/modal/close.svg) center;
+}
+
+@media screen and (max-width: 450px) {
+  .modal-container {
+    width: 36.4rem;
+  }
+}
+
+@media (hover: hover) {
+  .close-btn:hover {
+    cursor: pointer;
+  }
+  .modal-background:hover {
+    cursor: pointer;
+  }
+  .modal-container:hover,
+  .description:hover {
+    cursor: default;
+  }
 }
 
 .no-active {
