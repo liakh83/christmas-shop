@@ -25,6 +25,10 @@
   box-sizing: border-box;
 }
 
+.scroll {
+  overflow: hidden;
+}
+
 html {
   font-size: 0.625rem;
   scroll-behavior: smooth;
@@ -159,17 +163,46 @@ li {
   width: 1.8rem;
   border: 0.05rem solid var(--dark);
   bottom: 15px;
+  transition: transform 0.5s ease-in-out;
 }
 
-.burger-item {
+.burger-line {
   position: absolute;
   width: 2rem;
   border: 0.05rem solid var(--dark);
+  transition: transform 0.5s ease-in-out;
+}
+
+.burger-menu.cross .burger-line {
+  transform: rotate(45deg) translateY(5.5px);
+}
+
+.burger-menu.cross::after {
+  transform: rotate(-45deg) translateY(-5.5px);
 }
 
 @media screen and (width < 769px) {
   .menu__container {
-    display: none;
+    display: inline-block;
+    text-align: center;
+    position: fixed;
+    background-color: var(--static-white);
+    width: 100%;
+    height: 100vh;
+    top: 64px;
+    right: -100%;
+    z-index: 5;
+    padding-top: calc(50vh - 136px);
+    transition: right 0.8s ease-in-out;
+  }
+
+  .menu__container.visible {
+    right: 0;
+  }
+
+  .menu__item {
+    padding: 1.2rem 0;
+    margin: 8px 0;
   }
 }
 
@@ -490,4 +523,155 @@ li {
   .social-link:hover svg path {
     stroke: var(--primary);
   }
+}
+
+/* Button UP */
+
+.button-up {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .button-up {
+    display: flex;
+    position: fixed;
+    right: 8px;
+    bottom: -50%;
+    border: 1px solid var(--primary);
+    border-radius: 100px;
+    height: 56px;
+    width: 56px;
+    background: url(./../assets/arrows/arrow-up.svg) center no-repeat;
+    background-color: var(--static-white);
+    z-index: 200;
+    transition: bottom 0.3s ease;
+  }
+}
+
+.show-button-up {
+  bottom: 8px;
+}
+
+/* Modal */
+
+.modal-background {
+  display: flex;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay);
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: 2rem;
+  width: 40rem;
+  position: relative;
+  background: var(--content-background);
+}
+
+.modal-img {
+  width: 40rem;
+  height: 23rem;
+}
+
+.description {
+  height: auto;
+}
+
+.margin-paragraph-modal {
+  margin: 8px 0 0;
+}
+
+.margin-text {
+  margin: 20px 0 8px;
+}
+
+.container-description {
+  display: flex;
+  flex-direction: column;
+}
+
+.container-subtitle {
+  display: flex;
+  align-items: center;
+}
+
+.subtitle {
+  width: 51.1%;
+  text-transform: capitalize;
+}
+
+.subtitle-gap {
+  margin: 0 12px;
+}
+
+.container-snowflake {
+  display: flex;
+  width: 112px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.snowflake {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 10;
+  background: url(./../assets/Modal/snowflake.svg);
+}
+
+.snowflake-opacity {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  z-index: 5;
+  background: url(./../assets/modal/Vector.svg) center no-repeat;
+}
+
+/* Button close */
+
+button {
+  all: unset;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 4rem;
+  height: 4rem;
+  background: url(./../assets/modal/close.svg) center;
+}
+
+@media screen and (max-width: 450px) {
+  .modal-container {
+    width: 36.4rem;
+  }
+}
+
+@media (hover: hover) {
+  .close-btn:hover {
+    cursor: pointer;
+  }
+  .modal-background:hover {
+    cursor: pointer;
+  }
+  .modal-container:hover,
+  .description:hover {
+    cursor: default;
+  }
+}
+
+.no-active {
+  display: none;
 }
