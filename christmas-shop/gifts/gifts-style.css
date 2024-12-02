@@ -25,6 +25,10 @@
   box-sizing: border-box;
 }
 
+.no-scroll {
+  overflow: hidden;
+}
+
 html {
   font-size: 0.625rem;
   scroll-behavior: smooth;
@@ -492,6 +496,12 @@ li {
   }
 }
 
+/* Button UP */
+
+.button-up {
+  display: none;
+}
+
 @media screen and (max-width: 768px) {
   .button-up {
     display: flex;
@@ -511,4 +521,110 @@ li {
 
 .show-button-up {
   bottom: 8px;
+}
+
+/* Modal */
+
+.modal-background {
+  display: flex;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay);
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: 2rem;
+  width: 40rem;
+  height: 51.4rem;
+  position: relative;
+  background: var(--content-background);
+}
+
+.modal-img {
+  width: 40rem;
+  height: 23rem;
+}
+
+.description {
+  height: 28.4rem;
+}
+
+.margin-paragraph-modal {
+  margin: 8px 0 0;
+}
+
+.margin-text {
+  margin: 20px 0 8px;
+}
+
+.container-description {
+  display: flex;
+  flex-direction: column;
+}
+
+.container-subtitle {
+  display: flex;
+  align-items: center;
+}
+
+.subtitle {
+  width: 51.1%;
+  text-transform: capitalize;
+}
+
+.subtitle-gap {
+  margin: 0 12px;
+}
+
+.container-snowflake {
+  display: flex;
+  width: 112px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.snowflake {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 10;
+  background: url(./../assets/Modal/snowflake.svg);
+}
+
+.snowflake-opacity {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  z-index: 5;
+  background: url(./../assets/modal/Vector.svg) center no-repeat;
+}
+
+/* Button close */
+
+button {
+  all: unset;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 4rem;
+  height: 4rem;
+  background: url(./../assets/modal/close.svg) center;
+}
+
+.no-active {
+  display: none;
 }
