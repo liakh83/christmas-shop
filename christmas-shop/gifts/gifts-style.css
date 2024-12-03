@@ -192,8 +192,16 @@ li {
     top: 64px;
     right: -100%;
     z-index: 5;
-    padding-top: calc(50vh - 136px);
+    padding-top: calc(50vh - 168px);
     transition: right 0.8s ease-in-out;
+  }
+
+  .title-burger {
+    font-family: var(--font-bold);
+    font-size: 2.4rem;
+    line-height: 152%;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
   .menu__container.visible {

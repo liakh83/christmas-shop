@@ -15,12 +15,12 @@ const calcCurrentOffset = () => {
 
 
   let gap = screenWidth - visibleArea;
-  console.log({gap, visibleArea});
+
   let sliderLineWidth = sliderLine.clientWidth + gap;
   hiddenArea = sliderLineWidth - visibleArea;
   currentOffset =
   screenWidth > 767 ? Math.ceil(hiddenArea / 3) : Math.ceil(hiddenArea / 6);
-  console.log({hiddenArea, sliderLineWidth ,currentOffset});
+
 };
 
 const rightClick = () => {
