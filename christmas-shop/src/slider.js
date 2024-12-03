@@ -19,7 +19,8 @@ function calcCurrentOffset() {
 }
 
 function updatePositionSlider() {
-  return (sliderLine.style.left = `${-offset}px`);
+  const roundedOffset = parseFloat(offset.toFixed(2));
+  return (sliderLine.style.left = `${-roundedOffset}px`);
 }
 
 function updateButtonStates() {
@@ -51,8 +52,10 @@ function moveSlider() {
     offset += currentOffset;
     if (offset >= hiddenArea) {
       offset = hiddenArea;
+      // console.log({ offset ,hiddenArea})
       btnRight.classList.add("no-active", "no-active-arrow-right");
     }
+    // console.log({ offset ,hiddenArea})
     updateButtonStates();
     updatePositionSlider();
   }
