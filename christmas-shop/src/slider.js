@@ -2,81 +2,60 @@ const btnLeft = document.querySelector(".arrow-left");
 const btnRight = document.querySelector(".arrow-right");
 const sliderLine = document.querySelector(".slider-line");
 const sliderContainer = document.querySelector(".slider__container");
-let offset = 0;
-let currentOffset = 0;
-let hiddenArea = 0;
+const sliderWrapper = document.querySelector(".slider-wrapper")
 
-function calcCurrentOffset() {
-  let screenWidth = screen.width;
+let offset = 0;
+let currentOffset;
+let hiddenArea;
+
+const calcCurrentOffset = () => {
+  let screenWidth = sliderWrapper.clientWidth
+
   let visibleArea = sliderContainer.clientWidth;
 
-  let sliderLineWidth = sliderLine.clientWidth;
+
+  let gap = screenWidth - visibleArea;
+  console.log({gap, visibleArea});
+  let sliderLineWidth = sliderLine.clientWidth + gap;
   hiddenArea = sliderLineWidth - visibleArea;
+  currentOffset =
+  screenWidth > 767 ? Math.ceil(hiddenArea / 3) : Math.ceil(hiddenArea / 6);
+  console.log({hiddenArea, sliderLineWidth ,currentOffset});
+};
 
-  currentOffset = screenWidth > 767 ? hiddenArea / 3 : hiddenArea / 6;
-  console.log({ hiddenArea, currentOffset, offset });
-  return { currentOffset, hiddenArea };
-}
+const rightClick = () => {
+  btnLeft.classList.add("active", "active-arrow-left");
 
-function updatePositionSlider() {
-  const roundedOffset = parseFloat(offset.toFixed(2));
-  return (sliderLine.style.left = `${-roundedOffset}px`);
-}
-
-function updateButtonStates() {
+  offset += currentOffset;
   if (offset >= hiddenArea) {
-    btnRight.classList.add("no-active");
-  } else {
-    btnRight.classList.remove("no-active");
+    offset = hiddenArea;
+    btnRight.classList.add("no-active-btn-slider", "no-active-arrow-right");
+
+  }
+  sliderLine.style.left = `${-offset}px`;
+};
+
+const leftClick = () => {
+  btnRight.classList.remove("no-active-btn-slider", "no-active-arrow-right");
+  offset -= currentOffset;
+  if (offset < 0) {
+    offset = 0;
+    btnLeft.classList.remove("active", "active-arrow-left");
   }
 
-  if (offset <= 0) {
-    btnLeft.classList.remove("active");
-  } else {
-    btnLeft.classList.add("active");
-  }
-}
+  sliderLine.style.left = `${-offset}px`;
+};
 
-function resetSlider() {
-  offset = 0;
-  updateButtonStates();
-  updatePositionSlider();
-}
 
-function moveSlider() {
-  const { currentOffset, hiddenArea } = calcCurrentOffset();
-
-  function rightClick() {
-    btnLeft.classList.add("active", "active-arrow-left");
-
-    offset += currentOffset;
-    if (offset >= hiddenArea) {
-      offset = hiddenArea;
-      // console.log({ offset ,hiddenArea})
-      btnRight.classList.add("no-active", "no-active-arrow-right");
-    }
-    // console.log({ offset ,hiddenArea})
-    updateButtonStates();
-    updatePositionSlider();
-  }
-
-  function leftClick() {
-    btnRight.classList.remove("no-active", "no-active-arrow-right");
-    offset -= currentOffset;
-    if (offset < 0) {
-      offset = 0;
-      btnLeft.classList.remove("active", "active-arrow-left");
-    }
-
-    updateButtonStates();
-    updatePositionSlider();
-  }
-  btnRight.addEventListener("click", rightClick);
-  btnLeft.addEventListener("click", leftClick);
-}
-
-moveSlider();
 window.addEventListener("resize", () => {
-  resetSlider();
-  moveSlider();
+  offset = 0;
+  sliderLine.style.left = `${-offset}px`
+  btnLeft.classList.remove("active", "active-arrow-left");
+  btnRight.classList.remove("no-active-btn-slider", "no-active-arrow-right");
+  calcCurrentOffset();
 });
+
+calcCurrentOffset();
+
+btnRight.addEventListener("click", rightClick);
+btnLeft.addEventListener("click", leftClick);
