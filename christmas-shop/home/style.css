@@ -552,7 +552,7 @@ button {
   transition: stroke 0.5s ease-in-out;
 }
 
-.no-active {
+.no-active-btn-slider {
   border: 0.1rem solid var(--static-white-40);
   cursor: default;
   stroke: var(--static-white-40);
