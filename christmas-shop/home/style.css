@@ -923,7 +923,7 @@ button {
   width: 16px;
   height: 16px;
   z-index: 10;
-  background: url(./../assets/Modal/snowflake.svg);
+  background: url(./../assets/modal/snowflake.svg);
 }
 
 .snowflake-opacity {
